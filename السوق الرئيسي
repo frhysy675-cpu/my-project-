@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Yassa's Shop - الرئيسية</title>
+
+<style>
+
+/* خلفية جيمر نيون متحركة */
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: radial-gradient(circle at 20% 20%, #ff00ff44, #000),
+                radial-gradient(circle at 80% 80%, #00ffff44, #000);
+    animation: bgMove 8s infinite alternate;
+    color: #fff;
+}
+@keyframes bgMove {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* حجم صفحة ثابت مثل صفحاتي */
+.main-box {
+    width: 75%;
+    max-width: 1150px;
+    min-width: 320px;
+    margin: auto;
+    margin-top: 25px;
+    background: #00000080;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00eaff55, inset 0 0 25px #ff00ff33;
+    backdrop-filter: blur(10px);
+}
+
+/* الهيدر */
+header {
+    background: rgba(0,0,0,0.55);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00ffff55;
+}
+
+/* الروابط */
+nav a {
+    color: #00eaff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+nav a:hover {
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+/* التبويبات */
+.tab {
+    display: none;
+    padding: 20px;
+    animation: fade 0.5s;
+}
+@keyframes fade {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* المنتجات */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+}
+
+.product {
+    background: #111111aa;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 15px #00ffff33;
+    transition: 0.3s;
+}
+.product:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #ff00ff99;
+}
+
+.product img {
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid #00ffff88;
+}
+
+/* الأزرار */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #00ffff, #ff00ff);
+    cursor: pointer;
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 0 10px #00ffffaa;
+    transition: 0.3s;
+}
+button:hover {
+    box-shadow: 0 0 20px #ff00ff;
+}
+
+/* الإدخالات */
+input, select {
+    padding: 10px;
+    margin: 7px 0;
+    width: 280px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #ffffffcc;
+}
+
+/* حاوية كلمة المرور + العين */
+.pass-box {
+    position: relative;
+    display: inline-block;
+}
+.eye-icon {
+    position: absolute;
+    right: 10px;
+    top: 11px;
+    cursor: pointer;
+    font-size: 20px;
+    color: #333;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-box">
+
+<header>
+    <h2 style="color:#00eaff;">Yassa's Shop</h2>
+    <nav>
+        <a onclick="openTab('homeTab')">الصفحة الرئيسية</a>
+        <a id="loginBtn" onclick="openTab('loginTab')">تسجيل الدخول</a>
+        <a id="signupBtn" onclick="openTab('signupTab')">إنشاء حساب</a>
+        <a id="myAccount" style="display:none;">حسابك</a>
+        <a onclick="openTab('cartTab')">المشتريات</a>
+    </nav>
+</header>
+
+<!-- تبويب المنتجات -->
+<div class="tab" id="homeTab">
+    <h2>المنتجات</h2>
+    <div class="product-container" id="products"></div>
+</div>
+
+<!-- تبويب تسجيل الدخول -->
+<div class="tab" id="loginTab">
+    <h2>تسجيل الدخول</h2>
+
+    <input id="loginUser" placeholder="اسم المستخدم"><br>
+
+    <div class="pass-box">
+        <input id="loginPass" placeholder="كلمة المرور" type="password">
+        <span class="eye-icon" onclick="togglePass('loginPass', this)">👁️</span>
+    </div>
+    <br>
+
+    <button onclick="login()">دخول</button>
+</div>
+
+<!-- تبويب إنشاء الحساب -->
+<div class="tab" id="signupTab">
+    <h2>إنشاء حساب جديد</h2>
+
+    <input id="newUser" placeholder="اسم المستخدم"><br>
+    <input id="newEmail" placeholder="البريد الإلكتروني"><br>
+
+    <!-- كلمة المرور + العين -->
+    <div class="pass-box">
+        <input id="newPass" placeholder="كلمة المرور" type="password">
+        <span class="eye-icon" onclick="togglePass('newPass', this)">👁️</span>
+    </div>
+    <br>
+
+    <!-- الجنس -->
+    <select id="gender">
+        <option value="">الجنس</option>
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+    </select><br>
+
+    <!-- الدولة -->
+    <input id="country" placeholder="الدولة"><br>
+
+    <!-- المحافظة/المدينة -->
+    <input id="city" placeholder="المحافظة / المدينة"><br>
+
+    <!-- رقم الهاتف (اختياري) -->
+    <input id="phone" placeholder="رقم الهاتف (اختياري)"><br>
+
+    <button onclick="signup()">إنشاء الحساب</button>
+</div>
+
+<!-- تبويب المشتريات -->
+<div class="tab" id="cartTab">
+    <h2>مشترياتك</h2>
+    <p id="cartList">لا توجد مشتريات بعد.</p>
+</div>
+
+</div>
+
+<script>
+
+/* فتح التبويبات */
+function openTab(tab){
+    document.querySelectorAll('.tab').forEach(t => t.style.display="none");
+    document.getElementById(tab).style.display="block";
+}
+openTab('homeTab');
+
+/* تحميل المنتجات */
+function loadProducts(){
+    let list = JSON.parse(localStorage.getItem("products") || "[]");
+    let box = document.getElementById("products");
+    box.innerHTML = "";
+
+    list.forEach(p => {
+        box.innerHTML += `
+        <div class="product">
+            <img src="${p.image}">
+            <h3>${p.name}</h3>
+            <p><b>${p.price} جنيه</b></p>
+            <p style="opacity:0.8;">${p.desc}</p>
+            <button onclick="buy('${p.name}')">شراء</button>
+        </div>`;
+    });
+}
+loadProducts();
+
+/* شراء */
+function buy(name){
+    let address = prompt("أدخل عنوان التسليم:");
+    if(address){
+        let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        cart.push(name);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert("تمت إضافة المنتج للمشتريات");
+    }
+}
+
+/* تسجيل الدخول */
+function login(){
+    let user = document.getElementById("loginUser").value;
+    if(user){
+        localStorage.setItem("logged", "true");
+        updateUI();
+        openTab('homeTab');
+    }
+}
+
+/* إنشاء حساب */
+function signup(){
+    let data = {
+        user: document.getElementById("newUser").value,
+        email: document.getElementById("newEmail").value,
+        pass: document.getElementById("newPass").value,
+        gender: document.getElementById("gender").value,
+        country: document.getElementById("country").value,
+        city: document.getElementById("city").value,
+        phone: document.getElementById("phone").value
+    };
+
+    localStorage.setItem("userData", JSON.stringify(data));
+    localStorage.setItem("logged", "true");
+
+    updateUI();
+    openTab('homeTab');
+}
+
+/* عرض / إخفاء كلمة المرور */
+function togglePass(id, icon){
+    let input = document.getElementById(id);
+
+    if(input.type === "password"){
+        input.type = "text";
+        icon.textContent = "🔒";
+    } else {
+        input.type = "password";
+        icon.textContent = "👁️";
+    }
+}
+
+/* تحديث الواجهة */
+function updateUI(){
+    let logged = localStorage.getItem("logged") === "true";
+    document.getElementById("loginBtn").style.display = logged ? "none":"inline";
+    document.getElementById("signupBtn").style.display = logged ? "none":"inline";
+    document.getElementById("myAccount").style.display = logged ? "inline":"none";
+}
+updateUI();
+
+</script>
+
+</body>
+</html>
